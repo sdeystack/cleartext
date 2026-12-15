@@ -52,3 +52,7 @@ MIT. See [LICENSE](LICENSE).
 ## Cleaning options
 
 All ten independently selectable checkboxes are included: hidden characters, non-breaking spaces, dashes, quotes, ellipsis, trailing whitespace, asterisks, Markdown headings, lookalike characters, and Unicode NFC normalization. The initial UI selection matches the supplied reference image (all checked). Disable lookalike conversion for Greek/Cyrillic content, and disable dash/quote normalization when typography matters. Safe mode preserves meaningful emoji joiners.
+
+## Search visibility
+
+See [SEO setup and Search Console checklist](docs/SEO.md). Search ranking and indexing are not guaranteed.

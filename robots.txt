@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /cleartext/
+Sitemap: https://sdeystack.github.io/cleartext/sitemap.xml
