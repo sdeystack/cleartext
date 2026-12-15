@@ -36,3 +36,15 @@ Deploy the repository as a static site using GitHub Pages or Cloudflare Pages. N
 - Markdown stripping is deliberately basic, not a complete Markdown-to-plain-text converter.
 - Code-fence detection is basic and does not implement every Markdown fence edge case.
 - Automated engine tests do not replace real browser testing.
+
+## Documentation
+
+- [Architecture and limitations](docs/ARCHITECTURE.md)
+- [Testing and browser acceptance checklist](docs/TESTING.md)
+- [GitHub and hosting deployment](docs/DEPLOYMENT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
