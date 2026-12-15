@@ -1,21 +1,38 @@
 # ClearText
 
-Free, browser-only AI text cleaner and Unicode inspector.
+Free, privacy-first browser text cleaner and Unicode inspector. No external services, accounts, or uploads.
 
-## Run
-Open `index.html` in a modern browser. No installation or server required.
+## Run locally
+
+Because the app uses JavaScript modules, serve it over HTTP instead of double-clicking the HTML file:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Automated tests
+
+```bash
+npm test
+```
+
+GitHub Actions runs the same tests on pushes and pull requests.
 
 ## Features
 - Safe and aggressive cleaning
 - Unicode inspector with code point counts
 - Optional basic Markdown stripping
 - Copy and TXT download
-
-## Privacy
-Text is processed in your browser and is not sent to a server by this app.
+- Responsive UI and dark mode
 
 ## Deployment
-Publish `index.html` as a static site, for example with Cloudflare Pages or GitHub Pages.
+Deploy the repository as a static site using GitHub Pages or Cloudflare Pages. No build step is needed; the root directory is the publish directory.
 
-## Caution
-Aggressive cleaning may change emoji, multilingual text, and bidirectional formatting. Markdown stripping is basic, not a full parser.
+## Limitations
+- Safe mode preserves joiners, directional marks, and other meaningful characters; it does not remove every possible invisible character.
+- Aggressive mode can alter multilingual text and emoji.
+- Markdown stripping is deliberately basic, not a complete Markdown-to-plain-text converter.
+- Code-fence detection is basic and does not implement every Markdown fence edge case.
+- Automated engine tests do not replace real browser testing.

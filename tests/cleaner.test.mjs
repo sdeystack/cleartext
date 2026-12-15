@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {clean,inspect} from '../cleaner.mjs';
+test('removes zero-width spaces and BOM',()=>assert.equal(clean('a\u200Bb\uFEFF'),'ab'));
+test('normalizes nonbreaking spaces',()=>assert.equal(clean('a\u00a0b\u202fc'),'a b c'));
+test('normalizes CRLF and excess blank lines',()=>assert.equal(clean('a\r\n\r\n\r\nb'),'a\n\nb'));
+test('removes repeated spaces within prose',()=>assert.equal(clean('hello    world  '),'hello world'));
+test('safe mode preserves emoji ZWJ',()=>assert.equal(clean('👩‍💻'),'👩‍💻'));
+test('safe mode preserves Indic joiner',()=>assert.equal(clean('क्\u200Dष'),'क्\u200Dष'));
+test('aggressive removes joiners and direction controls',()=>assert.equal(clean('a\u200Db\u202Ec',{mode:'aggressive'}),'abc'));
+test('inspector identifies and counts code points',()=>assert.deepEqual(inspect('x\u200B\u200By').find(x=>x.codePoint==='U+200B')?.count,2));
+test('markdown option strips headings bold and inline code',()=>assert.equal(clean('## Title\n**bold** and `code`',{markdown:true}),'Title\nbold and code'));
+test('default preserves markdown',()=>assert.equal(clean('**bold**'),'**bold**'));
+test('preserves fenced code indentation and blank lines',()=>assert.equal(clean('```js\n  let x  = 1;\n\n\n```'),'```js\n  let x  = 1;\n\n\n```'));
+test('empty input',()=>assert.equal(clean(''),''));
+test('invalid mode is rejected',()=>assert.throws(()=>clean('a',{mode:'other'}),RangeError));
+test('HTML remains literal',()=>assert.equal(clean('<script>alert(1)</script>'),'<script>alert(1)</script>'));
+test('idempotence',()=>{const s='A\u00a0  B\n\n\n**hello**';const once=clean(s,{markdown:true});assert.equal(clean(once,{markdown:true}),once)});
