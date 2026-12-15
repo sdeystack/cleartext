@@ -21,4 +21,5 @@ $('copy').addEventListener('click',async()=>{if(!$('output').value){$('status').
 $('download').addEventListener('click',()=>{if(!$('output').value){$('status').textContent='Clean some text first.';return}const url=URL.createObjectURL(new Blob([$('output').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='cleaned-text.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('example').addEventListener('click',()=>{$('input').value='### Hello\u200B world!\n\nThis\u00a0 is **AI-generated** text.\n\n\nIt contains hidden characters.  ';run()});$('reset').addEventListener('click',()=>{$('input').value='';$('output').value='';showInspector('');$('status').textContent='Cleared.'});showInspector('');
 </script><script type="module" src="./enhancements.mjs"></script>
+<script type="module" src="./markdown-ui.mjs"></script>
 </body></html>
