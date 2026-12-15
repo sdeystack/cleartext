@@ -1,0 +1,19 @@
+### AI Text Cleaning Demo
+
+This  sentence contains a non-breaking space.
+
+This​sentence contains a zero-width space between words.
+
+Here  are    multiple spaces and trailing spaces.  
+
+**Bold Markdown** and `inline code` are included.
+
+
+
+There are too many blank lines above this sentence.
+
+Emoji test: 👩‍💻 (the joiner should remain in Safe mode).
+
+Hindi test: नमस्ते दुनिया
+
+End of sample.
