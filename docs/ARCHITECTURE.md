@@ -23,3 +23,7 @@ ClearText is a static, client-side website. `index.html` provides the interface,
 - Whitespace normalization can alter intentional spacing in prose, tables, or aligned content.
 - Bidirectional controls may be meaningful in right-to-left languages.
 - No guarantee is made that cleaned text is undetectable as AI-generated or safe from every Unicode spoofing technique.
+
+## Ten-option control panel
+
+The UI exposes ten independently configurable transformations. All ten are initially checked to match the reference design. Lookalike conversion intentionally covers only a limited set of Greek and Cyrillic confusables, not the complete Unicode confusables database. NFC normalization preserves canonical equivalence; it does not perform compatibility folding (NFKC). For multilingual documents, uncheck lookalikes and review results carefully.
